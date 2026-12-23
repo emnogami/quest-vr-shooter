@@ -60,6 +60,11 @@ jobs:
           mkdir -p ~/.local/share/godot/app_userdata
           ./godot --headless --import || true
 
+      - name: Setup Gradle build
+        run: |
+          mkdir -p ~/.local/share/godot/build-templates/android
+          ./godot --headless --install-android-build-template
+
       - name: Export APK
         run: |
           mkdir -p build
